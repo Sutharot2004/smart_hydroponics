@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hydroponics - Scheduling</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="top-header glass-panel">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="ph ph-plant"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Smart Hydroponics Control System</h1>
+                    <p>IoT-Based Plant Health Monitoring & Irrigation Management</p>
+                </div>
+            </div>
+            <div class="user-profile">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="avatar">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- View: Scheduling -->
+            <section class="view active">
+                <div class="view-header">
+                    <h2>Irrigation Scheduling</h2>
+                    <p>Configure automated watering schedules and duration</p>
+                </div>
+
+                <div class="glass-panel section-panel interactive">
+                    <div class="panel-row">
+                        <div class="panel-info">
+                            <h3>Automated Irrigation</h3>
+                            <p>Enable or disable scheduled watering</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="glass-panel section-panel mt-4">
+                    <div class="flex-between">
+                        <h3>Watering Times</h3>
+                        <button class="btn btn-sm btn-primary" id="add-time-btn"><i class="ph ph-plus"></i> Add Time</button>
+                    </div>
+                    
+                    <div class="time-list mt-4" id="time-list-container">
+                            <div class="time-item glass-panel interactive">
+                                <div class="time-display">
+                                    <div class="time-input-container">
+                                        <input type="time" class="native-time-input" value="06:00">
+                                    </div>
+                                    <span class="text-muted ml-4 time-ampm">6:00 AM</span>
+                                </div>
+                                <div class="time-actions">
+                                    <label class="toggle-switch mr-4">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <button class="btn-icon text-danger remove-time-btn"><i class="ph ph-trash"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div class="time-item glass-panel interactive mt-3">
+                                <div class="time-display">
+                                    <div class="time-input-container">
+                                        <input type="time" class="native-time-input" value="18:00">
+                                    </div>
+                                    <span class="text-muted ml-4 time-ampm">6:00 PM</span>
+                                </div>
+                                <div class="time-actions">
+                                    <label class="toggle-switch mr-4">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <button class="btn-icon text-danger remove-time-btn"><i class="ph ph-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="glass-panel section-panel mt-4">
+                    <h3>Watering Duration</h3>
+                    <div class="duration-control mt-4">
+                        <span class="sensor-label block mb-2">Duration (minutes)</span>
+                        <input type="number" class="glass-input w-full" id="watering-duration-input" value="2" min="0" step="any">
+                        <p class="text-sub mt-2" id="watering-duration-text">Pump will run for 2 minutes (120 seconds)</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel section-panel highlighted-panel mt-4">
+                    <div class="next-schedule">
+                        <div class="icon-large text-brand">
+                            <i class="ph ph-drop"></i>
+                        </div>
+                        <div class="schedule-details">
+                            <h3>Next Scheduled Watering</h3>
+                            <p>Time: <span class="badge badge-neutral" id="next-watering-time">Sun, Mar 29, 06:00 PM</span></p>
+                            <p class="countdown-text mt-2">Countdown: <span class="text-brand font-bold text-xl" id="next-watering-countdown">2h 59m 52s</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions-row mt-6 text-right">
+                    <button class="btn btn-primary btn-lg">Save Schedule</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <a href="dashboard.html" class="nav-item">
+                <i class="ph ph-squares-four"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="scheduling.html" class="nav-item active">
+                <i class="ph ph-calendar-blank"></i>
+                <span>Scheduling</span>
+            </a>
+            <a href="controls.html" class="nav-item">
+                <i class="ph ph-sliders"></i>
+                <span>Controls</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="ph ph-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="scheduling.js"></script>
+</body>
+</html>

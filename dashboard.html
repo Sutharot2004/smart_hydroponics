@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hydroponics - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for Sparklines -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="top-header glass-panel">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="ph ph-plant"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Smart Hydroponics Control System</h1>
+                    <p>IoT-Based Plant Health Monitoring & Irrigation Management</p>
+                </div>
+            </div>
+            <div class="user-profile">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="avatar">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- View: Dashboard -->
+            <section class="view active">
+                <div class="view-header">
+                    <h2>Dashboard Overview</h2>
+                    <p>Real-time monitoring of environmental parameters and system status</p>
+                </div>
+
+                <div class="grid-cards">
+                    <div class="sensor-card glass-panel interactive">
+                        <div class="sensor-header">
+                            <div>
+                                <span class="sensor-label">Room Temperature</span>
+                                <div class="sensor-value">24.1 <span class="unit">°C</span></div>
+                            </div>
+                            <div class="sensor-icon text-brand">
+                                <i class="ph ph-thermometer"></i>
+                            </div>
+                        </div>
+                        <canvas id="chart-temp" class="sparkline"></canvas>
+                        <div class="sensor-footer">Last 24 hours</div>
+                    </div>
+
+                    <div class="sensor-card glass-panel interactive">
+                        <div class="sensor-header">
+                            <div>
+                                <span class="sensor-label">Room Humidity</span>
+                                <div class="sensor-value">65.1 <span class="unit">%</span></div>
+                            </div>
+                            <div class="sensor-icon text-brand">
+                                <i class="ph ph-drop"></i>
+                            </div>
+                        </div>
+                        <canvas id="chart-humidity" class="sparkline"></canvas>
+                        <div class="sensor-footer">Last 24 hours</div>
+                    </div>
+
+                    <div class="sensor-card glass-panel interactive">
+                        <div class="sensor-header">
+                            <div>
+                                <span class="sensor-label">Water Temperature</span>
+                                <div class="sensor-value">22.6 <span class="unit">°C</span></div>
+                            </div>
+                            <div class="sensor-icon text-brand">
+                                <i class="ph ph-waves"></i>
+                            </div>
+                        </div>
+                        <canvas id="chart-wtemp" class="sparkline"></canvas>
+                        <div class="sensor-footer">Last 24 hours</div>
+                    </div>
+
+                    <div class="sensor-card glass-panel interactive">
+                        <div class="sensor-header">
+                            <div>
+                                <span class="sensor-label">pH Level</span>
+                                <div class="sensor-value">6.73</div>
+                            </div>
+                            <div class="sensor-icon text-brand">
+                                <i class="ph ph-test-tube"></i>
+                            </div>
+                        </div>
+                        <canvas id="chart-ph" class="sparkline"></canvas>
+                        <div class="sensor-footer">Last 24 hours</div>
+                    </div>
+
+                    <div class="sensor-card glass-panel interactive">
+                        <div class="sensor-header">
+                            <div>
+                                <span class="sensor-label">EC Value</span>
+                                <div class="sensor-value">1.37 <span class="unit">mS/cm</span></div>
+                            </div>
+                            <div class="sensor-icon text-brand">
+                                <i class="ph ph-activity"></i>
+                            </div>
+                        </div>
+                        <canvas id="chart-ec" class="sparkline"></canvas>
+                        <div class="sensor-footer">Last 24 hours</div>
+                    </div>
+
+                    <div class="sensor-card glass-panel interactive feature-card">
+                        <div class="sensor-header">
+                            <div>
+                                <span class="sensor-label">Water Flow Status</span>
+                                <div class="sensor-value status-flowing"><div class="dot pulse"></div> Flowing</div>
+                            </div>
+                            <div class="sensor-icon text-brand">
+                                <i class="ph ph-waves"></i>
+                            </div>
+                        </div>
+                        <div class="flow-countdown">
+                            <i class="ph ph-clock text-danger"></i>
+                            <span class="text-danger font-medium">Next watering: <strong>1h 45m</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view-header mt-8">
+                    <h2>System Status</h2>
+                </div>
+                <div class="grid-cards three-cols">
+                    <div class="status-card glass-panel interactive">
+                        <div class="status-info">
+                            <span class="status-label">Pump Status</span>
+                            <span class="badge badge-success" id="dash-pump-badge">ON</span>
+                        </div>
+                        <div class="status-icon active text-brand" id="dash-pump-icon">
+                            <i class="ph ph-power"></i>
+                        </div>
+                    </div>
+                    <div class="status-card glass-panel interactive">
+                        <div class="status-info">
+                            <span class="status-label">Light Status</span>
+                            <span class="badge badge-success" id="dash-light-badge">ON</span>
+                        </div>
+                        <div class="status-icon active text-warning" id="dash-light-icon">
+                            <i class="ph ph-lightbulb"></i>
+                        </div>
+                    </div>
+                    <div class="status-card glass-panel interactive">
+                        <div class="status-info">
+                            <span class="status-label">Fan Status</span>
+                            <span class="badge badge-neutral" id="dash-fan-badge">OFF</span>
+                        </div>
+                        <div class="status-icon" id="dash-fan-icon">
+                            <i class="ph ph-fan"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="ph ph-squares-four"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="scheduling.html" class="nav-item">
+                <i class="ph ph-calendar-blank"></i>
+                <span>Scheduling</span>
+            </a>
+            <a href="controls.html" class="nav-item">
+                <i class="ph ph-sliders"></i>
+                <span>Controls</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="ph ph-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

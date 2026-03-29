@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hydroponics - Controls</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="top-header glass-panel">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="ph ph-plant"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Smart Hydroponics Control System</h1>
+                    <p>IoT-Based Plant Health Monitoring & Irrigation Management</p>
+                </div>
+            </div>
+            <div class="user-profile">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="avatar">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- View: Controls -->
+            <section class="view active">
+                <div class="view-header">
+                    <h2>Manual Control Panel</h2>
+                    <p>Direct control of system components</p>
+                </div>
+
+                <div class="system-alerts mb-6">
+                    <div class="alert alert-success glass-panel">
+                        <i class="ph ph-wifi-high"></i>
+                        <div>
+                            <h4>System Online</h4>
+                            <p>All systems operational</p>
+                            <div class="alert-meta mt-2">
+                                <span class="badge badge-primary">Mode: Automatic</span>
+                                <span class="text-sub ml-3"><i class="ph ph-clock"></i> Uptime: 5 days 14 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-cards two-cols mb-6">
+                    <div class="glass-panel interactive card-minimal">
+                        <div class="card-icon text-brand"><i class="ph ph-check-circle"></i></div>
+                        <div>
+                            <h4>Last Watering</h4>
+                            <p class="mb-1">Mar 29, 12:51 PM</p>
+                            <span class="text-sub">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel interactive card-minimal">
+                        <div class="card-icon text-brand"><i class="ph ph-check-circle"></i></div>
+                        <div>
+                            <h4>System Health</h4>
+                            <p class="mb-1 text-brand">No errors detected</p>
+                            <span class="text-sub">All systems running normally</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning glass-panel mb-6">
+                    <i class="ph ph-warning"></i>
+                    <div>
+                        <h4>Manual Control Mode</h4>
+                        <p>Manual controls will override automatic schedules. Use with caution to prevent system conflicts.</p>
+                    </div>
+                </div>
+
+                <div class="view-header">
+                    <h2>Water Pump Control</h2>
+                </div>
+                <div class="grid-cards two-cols mb-6">
+                    <div class="control-panel glass-panel text-center">
+                        <div class="large-toggle-icon">
+                            <i class="ph ph-power"></i>
+                        </div>
+                        <h3>Water Pump</h3>
+                        <div class="status-indicator"><div class="dot bg-neutral"></div> STOPPED</div>
+                        <div class="control-actions mt-6">
+                            <button class="btn btn-success flex-1" id="pump-on-btn">Turn ON</button>
+                            <button class="btn btn-neutral flex-1" id="pump-off-btn">Turn OFF</button>
+                        </div>
+                    </div>
+                    <div class="glass-panel">
+                        <h3 class="mb-4">Pump Status Information</h3>
+                        <ul class="stats-list">
+                            <li><span>Current Status:</span> <strong>Inactive</strong></li>
+                            <li><span>Last Activation:</span> <strong>2 hours ago</strong></li>
+                            <li><span>Total Runtime Today:</span> <strong>12 minutes</strong></li>
+                            <li><span>Water Flow Detected:</span> <strong>N/A</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="view-header">
+                    <h2>Environmental Controls</h2>
+                </div>
+                <div class="grid-cards two-cols mb-8">
+                    <div class="control-panel glass-panel text-center">
+                        <div class="large-toggle-icon text-warning active">
+                            <i class="ph ph-lightbulb"></i>
+                        </div>
+                        <h3>Grow Light</h3>
+                        <div class="status-indicator text-success"><div class="dot bg-success"></div> ON</div>
+                        <div class="control-actions mt-6">
+                            <button class="btn btn-danger flex-1 w-full" id="light-toggle-btn">Turn OFF</button>
+                        </div>
+                    </div>
+                    <div class="control-panel glass-panel text-center">
+                        <div class="large-toggle-icon">
+                            <i class="ph ph-fan"></i>
+                        </div>
+                        <h3>Ventilation Fan</h3>
+                        <div class="status-indicator"><div class="dot bg-neutral"></div> OFF</div>
+                        <div class="control-actions mt-6">
+                            <button class="btn btn-success flex-1 w-full" id="fan-toggle-btn">Turn ON</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <a href="dashboard.html" class="nav-item">
+                <i class="ph ph-squares-four"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="scheduling.html" class="nav-item">
+                <i class="ph ph-calendar-blank"></i>
+                <span>Scheduling</span>
+            </a>
+            <a href="controls.html" class="nav-item active">
+                <i class="ph ph-sliders"></i>
+                <span>Controls</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="ph ph-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="controls.js"></script>
+</body>
+</html>

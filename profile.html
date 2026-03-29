@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hydroponics - Profile & Logs</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Content Area -->
+        <main class="main-content" style="padding-bottom: 2rem;">
+            
+            <!-- Profile Main View -->
+            <div id="profile-main-view">
+                <div class="view-header flex-between mb-6 pt-4">
+                    <!-- User Profile Head -->
+                    <div class="user-profile-large flex items-center gap-4">
+                        <div class="avatar-large" style="width: 70px; height: 70px; border-radius: 50%; background: #eef2f5; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Felix&backgroundColor=eef2f5" alt="Avatar" style="width: 100%; height: 100%;">
+                        </div>
+                        <div>
+                            <h2 style="font-size: 1.5rem; margin-bottom: 0;">User_KDCZf</h2>
+                            <span class="badge badge-success mt-1">Administrator</span>
+                        </div>
+                    </div>
+                    <button class="btn-icon"><i class="ph ph-gear text-muted"></i></button>
+                </div>
+
+                <!-- Menus -->
+                <div class="grid-cards two-cols mb-6">
+                    <div class="glass-panel interactive p-4 flex-between" id="menu-system-status" style="cursor: pointer;">
+                    <div class="flex items-center gap-3">
+                        <div class="icon-wrap" style="color: #FF5722; background: rgba(255,87,34,0.1); padding: 8px; border-radius: 8px;"><i class="ph ph-activity"></i></div>
+                        <span style="font-weight: 500;">System Status</span>
+                    </div>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </div>
+                <div class="glass-panel interactive p-4 flex-between">
+                    <div class="flex items-center gap-3">
+                        <div class="icon-wrap" style="color: #4CAF50; background: rgba(76,175,80,0.1); padding: 8px; border-radius: 8px;"><i class="ph ph-chat-circle-dots"></i></div>
+                        <span style="font-weight: 500;">Message Center</span>
+                    </div>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </div>
+                <div class="glass-panel interactive p-4 flex-between" id="menu-system-log" style="cursor: pointer;">
+                    <div class="flex items-center gap-3">
+                        <div class="icon-wrap" style="color: #03A9F4; background: rgba(3,169,244,0.1); padding: 8px; border-radius: 8px;"><i class="ph ph-list-dashes"></i></div>
+                        <span style="font-weight: 500;">System Log</span>
+                    </div>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </div>
+                <div class="glass-panel interactive p-4 flex-between">
+                    <div class="flex items-center gap-3">
+                        <div class="icon-wrap" style="color: #9C27B0; background: rgba(156,39,176,0.1); padding: 8px; border-radius: 8px;"><i class="ph ph-speaker-high"></i></div>
+                        <span style="font-weight: 500;">Voice Service</span>
+                    </div>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </div>
+                </div>
+            </div> <!-- Close profile-main-view -->
+
+            <!-- System Status View -->
+            <div id="system-status-view" style="display: none;">
+                <div class="view-header mt-4 flex items-center gap-4 mb-6">
+                    <button class="btn-icon" id="btn-back-status" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; cursor: pointer;"><i class="ph ph-arrow-left"></i></button>
+                    <div>
+                        <h2 style="margin: 0;">System Status</h2>
+                        <p style="margin: 0; color: var(--text-sub);">Edge computing and connectivity overview</p>
+                    </div>
+                </div>
+            
+            <!-- Systems Cards matching Image 2 -->
+            <div class="grid-cards two-cols mb-4">
+                <div class="glass-panel p-0 overflow-hidden">
+                    <div class="panel-header" style="padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); font-weight: 600;">Edge Computing</div>
+                    <div class="list-group">
+                        <div class="list-item" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                            <div class="flex gap-3 items-center">
+                                <i class="ph ph-cpu text-muted text-xl"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Edge Mode</div>
+                                    <div class="text-sub text-xs">Activates when internet is lost</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-muted text-sm">Standby</span>
+                                <div class="dot bg-neutral" style="margin:0;"></div>
+                            </div>
+                        </div>
+                        <div class="list-item" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                            <div class="flex gap-3 items-center">
+                                <i class="ph ph-cloud-check text-muted text-xl"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Cloud Connection</div>
+                                    <div class="text-sub text-xs">MQTT broker online</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-success text-sm font-bold">Connected</span>
+                                <div class="dot bg-success" style="margin:0;"></div>
+                            </div>
+                        </div>
+                        <div class="list-item" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div class="flex gap-3 items-center">
+                                <i class="ph ph-arrows-clockwise text-muted text-xl"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Last Sync</div>
+                                    <div class="text-sub text-xs">Data synced to cloud</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span style="font-family: monospace; font-weight: 600;" class="text-sm">2 min ago</span>
+                                <div class="dot bg-neutral" style="margin:0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-0 overflow-hidden">
+                    <div class="panel-header" style="padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); font-weight: 600;">ESP32 Device</div>
+                    <div class="list-group">
+                        <div class="list-item" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                            <div class="flex gap-3 items-center">
+                                <i class="ph ph-wifi-high text-muted text-xl"></i>
+                                <div>
+                                    <div style="font-weight: 500;">WiFi Signal</div>
+                                    <div class="text-sub text-xs">Strong signal</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-success text-sm font-bold">-42 dBm</span>
+                                <div class="dot bg-success" style="margin:0;"></div>
+                            </div>
+                        </div>
+                        <div class="list-item" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                            <div class="flex gap-3 items-center">
+                                <i class="ph ph-thermometer text-muted text-xl"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Board Temp</div>
+                                    <div class="text-sub text-xs">Within safe range</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-success text-sm font-bold">38°C</span>
+                                <div class="dot bg-success" style="margin:0;"></div>
+                            </div>
+                        </div>
+                        <div class="list-item" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div class="flex gap-3 items-center">
+                                <i class="ph ph-hard-drive text-muted text-xl"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Free Memory</div>
+                                    <div class="text-sub text-xs">SRAM available</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span style="font-family: monospace; font-weight: 600;" class="text-sm">142 KB</span>
+                                <div class="dot bg-neutral" style="margin:0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h4 style="margin-bottom: 1rem;">Firmware Information</h4>
+                <div style="display: flex; justify-content: space-between;">
+                    <div>
+                        <div class="text-sub text-xs text-uppercase" style="letter-spacing: 0.5px;">Version</div>
+                        <div style="font-family: monospace; font-size: 1.1rem; font-weight: 600;">v2.4.1</div>
+                    </div>
+                    <div>
+                        <div class="text-sub text-xs text-uppercase" style="letter-spacing: 0.5px;">Build Date</div>
+                        <div style="font-family: monospace; font-size: 1.1rem; font-weight: 600;">2026-02-15</div>
+                    </div>
+                    <div>
+                        <div class="text-sub text-xs text-uppercase" style="letter-spacing: 0.5px;">Uptime</div>
+                        <div style="font-family: monospace; font-size: 1.1rem; font-weight: 600;">14d 6h 32m</div>
+                    </div>
+                    <div>
+                        <div class="text-sub text-xs text-uppercase" style="letter-spacing: 0.5px;">MCU</div>
+                        <div style="font-family: monospace; font-size: 1.1rem; font-weight: 600;">ESP32-WROOM</div>
+                    </div>
+                </div>
+                </div>
+            </div> <!-- Close system-status-view -->
+
+            <!-- System Logs View -->
+            <div id="system-log-view" style="display: none;">
+                <div class="view-header mt-4 flex-between mb-6" style="align-items: center;">
+                    <div class="flex items-center gap-4">
+                        <button class="btn-icon" id="btn-back-log" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; cursor: pointer;"><i class="ph ph-arrow-left"></i></button>
+                        <div>
+                            <h2 style="margin: 0;">System Logs</h2>
+                            <p style="margin: 0; color: var(--text-sub);">Event history and diagnostics</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                    <button class="badge badge-primary filter-btn active" data-filter="all" style="border: none; cursor: pointer;">All</button>
+                    <button class="badge badge-neutral filter-btn" data-filter="info" style="background: transparent; color: var(--text-muted); cursor: pointer;">Info</button>
+                    <button class="badge badge-neutral filter-btn" data-filter="success" style="background: transparent; color: var(--text-muted); cursor: pointer;">Success</button>
+                    <button class="badge badge-neutral filter-btn" data-filter="warning" style="background: transparent; color: var(--text-muted); cursor: pointer;">Warning</button>
+                    <button class="badge badge-neutral filter-btn" data-filter="error" style="background: transparent; color: var(--text-muted); cursor: pointer;">Error</button>
+                </div>
+            </div>
+
+            <div class="glass-panel p-0 overflow-hidden mb-8">
+                <div class="log-list">
+                    <div class="log-item interactive" data-type="info" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(96,125,139,0.1); color: #607D8B;">
+                                <i class="ph ph-info text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">pH auto-adjust triggered — target 6.0 reached</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 19:09:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #607D8B; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="warning" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,152,0,0.1); color: #FF9800;">
+                                <i class="ph ph-warning text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">EC level approaching upper threshold (2.1 mS/cm)</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 18:56:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #FF9800; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="success" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(76,175,80,0.1); color: #4CAF50;">
+                                <i class="ph ph-check-circle text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">Water pump activated — scheduled cycle</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 18:29:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #4CAF50; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="error" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(244,67,54,0.1); color: #F44336;">
+                                <i class="ph ph-warning-circle text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">Flow sensor error — no flow detected for 3 minutes</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 17:14:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #F44336; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="info" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(96,125,139,0.1); color: #607D8B;">
+                                <i class="ph ph-info text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">System synced with cloud server</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 16:14:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #607D8B; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="warning" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,152,0,0.1); color: #FF9800;">
+                                <i class="ph ph-warning text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">Internet connection unstable — switching to edge mode</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 15:14:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #FF9800; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="success" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(76,175,80,0.1); color: #4CAF50;">
+                                <i class="ph ph-check-circle text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">Nutrient dosing completed successfully</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 14:14:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #4CAF50; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+
+                    <div class="log-item interactive" data-type="info" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: none;">
+                        <div class="flex items-center gap-4">
+                            <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(96,125,139,0.1); color: #607D8B;">
+                                <i class="ph ph-info text-md"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500; color: #333; margin-bottom: 4px;">Daily calibration check passed</div>
+                                <div class="text-muted text-xs" style="font-family: monospace;">29/3/2569 13:14:47</div>
+                            </div>
+                        </div>
+                        <div class="dot" style="background: #607D8B; width: 6px; height: 6px; margin: 0;"></div>
+                    </div>
+                </div>
+            </div> <!-- Close system-log-view -->
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <a href="dashboard.html" class="nav-item">
+                <i class="ph ph-squares-four"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="scheduling.html" class="nav-item">
+                <i class="ph ph-calendar-blank"></i>
+                <span>Scheduling</span>
+            </a>
+            <a href="controls.html" class="nav-item">
+                <i class="ph ph-sliders"></i>
+                <span>Controls</span>
+            </a>
+            <a href="profile.html" class="nav-item active">
+                <i class="ph ph-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- No script functionality strictly needed for a visual profile yet, 
+         but you can link it or extend it -->
+    <script src="profile.js"></script>
+</body>
+</html>
